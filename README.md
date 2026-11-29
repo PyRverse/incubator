@@ -6,6 +6,8 @@ Explore, evaluate, and incubate native Python implementations of established sci
 
 This is the entry point for method proposals. We investigate scientific value, existing implementations, licensing, and validation before committing to a new package. Contributing benchmarks or improvements to an existing Python project can be the best outcome.
 
+To continue package development on another machine, use the [Linux development guide](LINUX_DEVELOPMENT.md). Its bootstrap clones the current development branches and verifies installation, tests, examples, reference comparisons and builds in separate environments.
+
 ## Research alpha implementations
 
 Four bounded **0.1.0a1 research alpha implementations** are available. Each includes genuine R-generated synthetic reference checks. These checks do not establish general scientific equivalence, production readiness, or upstream endorsement.

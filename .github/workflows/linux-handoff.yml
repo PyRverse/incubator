@@ -1,0 +1,23 @@
+name: Linux development setup
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  fresh-clones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check shell syntax
+        run: bash -n scripts/bootstrap-linux.sh
+      - name: Clone, install, test, compare and build all four packages
+        run: bash scripts/bootstrap-linux.sh "$RUNNER_TEMP/pyrverse-dev"
