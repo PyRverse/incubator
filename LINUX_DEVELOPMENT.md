@@ -1,22 +1,19 @@
 # Continue PyRverse development on Linux
 
-Verified repository inventory on 29 November 2026. The four packages live in
-separate Git repositories. Each checkout has its own Python virtual environment,
-development dependencies, test fixtures, provenance and licenses.
+Verified repository inventory on 17 December 2026, after the 0.1.0rc1
+sign-offs. The four packages live in separate Git repositories. Each checkout
+has its own Python virtual environment, development dependencies, test
+fixtures, provenance and licenses.
 
 | Repository | Development branch | Recorded commit |
 | --- | --- | --- |
-| [surva](https://github.com/PyRverse/surva) | `main` | `e56f298ff0ca9d5f90df4cf371ad34bd05e1a1e3` |
-| [exonara](https://github.com/PyRverse/exonara) | `main` | `334458300bcde71041d75daac4653fe35c11710f` |
-| [csawpy](https://github.com/PyRverse/csawpy) | `main` | `fc60be1057ee9af1b7adc0d29f186fb5c9c8fbb4` |
-| [saturna](https://github.com/PyRverse/saturna) | `realdata-pasilla-benchmark` | `96a7ed268c6c0eeb481333610a1eb52482260da3` |
+| [surva](https://github.com/PyRverse/surva) | `main` | `7baec5294afdd140112508341f47b9670df40322` |
+| [exonara](https://github.com/PyRverse/exonara) | `main` | `961541f252b74dd2efe6057a846e1a8c6b0fb699` |
+| [csawpy](https://github.com/PyRverse/csawpy) | `main` | `79d10681e68e3de0a1d3d75110bb7b430bb37632` |
+| [saturna](https://github.com/PyRverse/saturna) | `main` | `273ef1ecf963ad79a874a307d2a799f40941182b` |
 
-Saturna's latest work includes the pasilla real-data benchmark in open
-[PR #1](https://github.com/PyRverse/saturna/pull/1). Its default `main` branch is
-still `6303e2458ba4306c04b526002e7b5727d02d6108`. The bootstrap explicitly clones
-the development branch so the benchmark is available immediately. Review branch
-selection again after that PR is merged. The script follows branch tips, while
-the table records the audited commits for reproducing this handoff.
+The bootstrap clones each package's `main` branch. The script follows branch
+tips, while the table records the audited commits for reproducing this handoff.
 
 ## Set up a server
 
@@ -33,7 +30,7 @@ bash scripts/bootstrap-linux.sh "$HOME/pyrverse-dev"
 ```
 
 Choose a destination that does not already exist. The script clones all four
-development branches and runs installation, tests, Ruff, source/wheel builds,
+`main` branches and runs installation, tests, Ruff, source/wheel builds,
 examples, and comparisons with committed R outputs. It prints each verified
 commit. GitHub's [Linux development setup workflow](https://github.com/PyRverse/incubator/actions/workflows/linux-handoff.yml)
 executes this same path on Ubuntu with Python 3.11 and 3.13.
@@ -68,17 +65,12 @@ Windows R library and virtual environment are machine-specific installations;
 create their Linux equivalents using those instructions when regeneration is
 needed. The pasilla comparison can run entirely from its committed files.
 
-Start Saturna work by reading `docs/support.md`, `docs/provenance.md`,
-`docs/realdata.md`, `reports/validated/pasilla.md`, and
-`benchmarks/pasilla/README.md` on the development branch.
-
-The pasilla benchmark's regression gate passes. Its original empirical-p-value
-tolerance criterion failed for 364 of 10,003 transcripts, with the optimizer
-difference documented in the report. It also excludes 52 uninformative genes
-and produces zero empirical discoveries. The next validation milestone is a
-larger independent bulk dataset that exercises empirical discoveries near an
-FDR threshold. Preserve the original failed criterion and discrepancy evidence
-when extending validation.
+Each package's `docs/release-0.1.0rc1.md` links the merged evidence for its
+first milestone, and its support matrix lists known limitations. Failed
+criteria are kept visible in the archived reports. Preserve them, and record
+any new discrepancy as an issue, when extending validation. Open follow-up work
+includes an informative empirical-coverage benchmark for Saturna
+([saturna#15](https://github.com/PyRverse/saturna/issues/15)).
 
 ## Organization infrastructure
 
@@ -87,10 +79,10 @@ GitHub at this audit. Clone them individually when working on infrastructure.
 
 | Repository | Role | Recorded commit |
 | --- | --- | --- |
-| [.github](https://github.com/PyRverse/.github) | Organization profile, brand assets and community policies | `0e09067` |
+| [.github](https://github.com/PyRverse/.github) | Organization profile, brand assets and community policies | `b5f3d18` |
 | [incubator](https://github.com/PyRverse/incubator) | Proposals and this Linux handoff | Contains this guide and setup workflow |
-| [parity-benchmarks](https://github.com/PyRverse/parity-benchmarks) | Shared numerical comparison infrastructure | `65061d2` |
-| [python-port-template](https://github.com/PyRverse/python-port-template) | Package scaffold and CI | `8ec6163` |
+| [parity-benchmarks](https://github.com/PyRverse/parity-benchmarks) | Shared numerical comparison infrastructure | `fb708bd` |
+| [python-port-template](https://github.com/PyRverse/python-port-template) | Package scaffold and CI | `49feb9b` |
 
 Each package's CONTRIBUTING document and support matrix describe its development
 contract. A fresh session can read this guide directly from GitHub without access
