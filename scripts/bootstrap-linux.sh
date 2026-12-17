@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clone the current development branches and verify independent Python environments.
+# Clone each package's main branch and verify independent Python environments.
 set -euo pipefail
 
 destination=${1:-"$PWD/pyrverse-dev"}
@@ -15,11 +15,7 @@ mkdir -p "$destination"
 destination=$(cd "$destination" && pwd)
 
 for package in surva exonara csawpy saturna; do
-    branch=main
-    if [[ "$package" == saturna ]]; then
-        branch=realdata-pasilla-benchmark
-    fi
-    git clone --branch "$branch" "https://github.com/PyRverse/$package.git" "$destination/$package"
+    git clone --branch main "https://github.com/PyRverse/$package.git" "$destination/$package"
     (
         cd "$destination/$package"
         "$python_command" -m venv .venv

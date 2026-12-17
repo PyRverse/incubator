@@ -6,18 +6,20 @@ Explore, evaluate, and incubate native Python implementations of established sci
 
 This is the entry point for method proposals. We investigate scientific value, existing implementations, licensing, and validation before committing to a new package. Contributing benchmarks or improvements to an existing Python project can be the best outcome.
 
-To continue package development on another machine, use the [Linux development guide](LINUX_DEVELOPMENT.md). Its bootstrap clones the current development branches and verifies installation, tests, examples, reference comparisons and builds in separate environments.
+To continue package development on another machine, use the [Linux development guide](LINUX_DEVELOPMENT.md). Its bootstrap clones each package's `main` branch and verifies installation, tests, examples, reference comparisons and builds in separate environments.
 
-## Research alpha implementations
+## Research release candidates
 
-Four bounded **0.1.0a1 research alpha implementations** are available. Each includes genuine R-generated synthetic reference checks. These checks do not establish general scientific equivalence, production readiness, or upstream endorsement.
+Four bounded **0.1.0rc1 research release candidates** completed their first milestone on 2026-12-17. Each was checked against pinned R/Bioconductor references on synthetic designs and one public real dataset, with failed criteria kept visible and documented as known limitations. They are not tagged or published to PyPI. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent reviewer approved it.
 
-| Proposal | Implementation | Tested scope |
-| --- | --- | --- |
-| [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Iterative reweighted and supervised SVA, svaseq, and Buja–Eyuboglu dimension estimation; no ComBat |
-| [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Two-condition exon-usage inference with `fitType="mean"` |
-| [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation |
-| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction |
+| Proposal | Implementation | Tested scope | Release evidence |
+| --- | --- | --- | --- |
+| [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Iterative reweighted and supervised SVA, svaseq, and Buja–Eyuboglu dimension estimation; no ComBat | [0.1.0rc1](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations) |
+| [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Two-condition exon-usage inference with `fitType="mean"` | [0.1.0rc1](https://github.com/PyRverse/exonara/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#known-limitations) |
+| [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [0.1.0rc1](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
+| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [0.1.0rc1](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
+
+Known limitations include estimated-dispersion differences in exonara, low-count projector differences in surva, empirical-null tail differences in saturna, and window-statistic budget failures on NF-YA in csawpy. Saturna's empirical calibration near an FDR threshold remains untested on real data ([saturna#15](https://github.com/PyRverse/saturna/issues/15)). Publishing packages or claiming wider method coverage requires a separate decision.
 
 The proposal records retain the initial alternatives reviews and broader validation plans; the implementation documents define current coverage. The `saturn` directory is a URL-friendly slug. The upstream package is spelled **satuRn**.
 
