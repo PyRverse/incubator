@@ -19,7 +19,27 @@ Four bounded **0.1.0rc1 research release candidates** completed their first mile
 | [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [0.1.0rc1](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
 | [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [0.1.0rc1](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
 
-Known limitations include estimated-dispersion differences in exonara, low-count projector differences in surva, empirical-null tail differences in saturna, and window-statistic budget failures on NF-YA in csawpy. Saturna's empirical calibration near an FDR threshold remains untested on real data ([saturna#15](https://github.com/PyRverse/saturna/issues/15)). Publishing packages or claiming wider method coverage requires a separate decision.
+### Numerical reliability milestone
+
+The second milestone traced the differences that survived those comparisons. It ran from 2026-12-17 to 2026-12-21 and changed no package runtime, tolerance or archived result. The original failures remain.
+
+| Package | What causes the differences | Effect on calls | Evidence |
+| --- | --- | --- | --- |
+| saturna | The fitted scale of the empirical null. The satuRn and Python optimizers stop at slightly different values. | None. On GTEx heart, 22 and 27 adjusted values fell just below and above 0.05, with the same 270 empirical calls. 4,379 values missed the numerical budget. | [Sensitivity](https://github.com/PyRverse/saturna/pull/23) · [GTEx heart](https://github.com/PyRverse/saturna/pull/25) |
+| exonara | A rounding-dependent choice between a search result and a grid value (simulations), and a stopping limit (the two largest Pasilla failures). Three small Pasilla failures remain unexplained. | None | [Search trace](https://github.com/PyRverse/exonara/blob/main/reference/search/README.md) |
+| surva | Rounding of an exactly tied feature when its p-value is the most extreme. One perturbed input added a third failure. | Not assessed for the new inputs. Error rates matched in the original study. | [Tie study](https://github.com/PyRverse/surva/blob/main/docs/ties.md) |
+| csawpy | An unstable determinant for windows with an empty group. **This is a defect in csawpy**, with a fix tracked in [csawpy#17](https://github.com/PyRverse/csawpy/issues/17). | None on NF-YA, where neither tool made a call | [Dispersion trace](https://github.com/PyRverse/csawpy/blob/main/reference/common/README.md) |
+
+The parity-benchmarks repository can now [report numerical failures and changed calls separately](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/validation.md#adjusted-probabilities-and-decisions). No package uses it yet.
+
+Remaining limits:
+
+- All comparisons ran on Linux x86-64. Several of these differences depend on rounding and can vary by platform.
+- Agreement with the reference does not show that error rates are controlled.
+- Candidate changes for exonara and surva are described in their reports and have not been adopted.
+- The maintainer reviewed and merged this work. No independent reviewer approved it.
+
+Publishing packages or claiming wider method coverage requires a separate decision.
 
 The proposal records retain the initial alternatives reviews and broader validation plans; the implementation documents define current coverage. The `saturn` directory is a URL-friendly slug. The upstream package is spelled **satuRn**.
 
