@@ -11,6 +11,8 @@ Use the [official vignette](https://bioconductor.org/packages/release/bioc/vigne
 | Model inference | Full/reduced log likelihoods, coefficients where identifiable, convergence, test statistics and degrees of freedom |
 | Results | Raw/adjusted p-values, missing-value masks, ranks, effect summaries and threshold-sensitive decisions |
 
+See the [proposed two-gene fixture](fixtures/specification.md) for the count matrix, sample order and hand calculations.
+
 Begin with hand-checkable synthetic genes having two or three exon bins, balanced replicates, and controlled changes in total expression versus usage. Add all-zero exons, one-bin genes, low counts, extreme counts, rank-deficient designs, and a nuisance covariate. Record the reference's actual behavior rather than inventing expected error handling.
 
 The **pasilla** example in the vignette is a biological validation candidate. Review its data terms before redistribution, and store exact annotation and count provenance. Keep a small permitted subset for CI; preserve a script for a fuller optional run.
