@@ -21,14 +21,14 @@ Four bounded **0.1.0rc1 research release candidates** completed their first mile
 
 ### Numerical reliability milestone
 
-The second milestone traced the differences that survived those comparisons. It ran from 2026-12-17 to 2026-12-21 and changed no package runtime, tolerance or archived result. The original failures remain.
+The second milestone traced the differences that survived those comparisons. It ran from 2026-12-17 to 2026-12-21. The investigations changed no package runtime, tolerance or archived result. They confirmed one defect, in csawpy, which was then fixed separately. The original failing reports are kept.
 
 | Package | What causes the differences | Effect on calls | Evidence |
 | --- | --- | --- | --- |
 | saturna | The fitted scale of the empirical null. The satuRn and Python optimizers stop at slightly different values. | None. On GTEx heart, 22 and 27 adjusted values fell just below and above 0.05, with the same 270 empirical calls. 4,379 values missed the numerical budget. | [Sensitivity](https://github.com/PyRverse/saturna/pull/23) · [GTEx heart](https://github.com/PyRverse/saturna/pull/25) |
 | exonara | A rounding-dependent choice between a search result and a grid value (simulations), and a stopping limit (the two largest Pasilla failures). Three small Pasilla failures remain unexplained. | None | [Search trace](https://github.com/PyRverse/exonara/blob/main/reference/search/README.md) |
 | surva | Rounding of an exactly tied feature when its p-value is the most extreme. One perturbed input added a third failure. | Not assessed for the new inputs. Error rates matched in the original study. | [Tie study](https://github.com/PyRverse/surva/blob/main/docs/ties.md) |
-| csawpy | An unstable determinant for windows with an empty group. **This is a defect in csawpy**, with a fix tracked in [csawpy#17](https://github.com/PyRverse/csawpy/issues/17). | None on NF-YA, where neither tool made a call | [Dispersion trace](https://github.com/PyRverse/csawpy/blob/main/reference/common/README.md) |
+| csawpy | An unstable determinant for windows with an empty group. **This was a defect in csawpy**, fixed in [csawpy#18](https://github.com/PyRverse/csawpy/pull/18). NF-YA now passes its original budgets. Some covariate and batch designs with empty groups still miss them. | None on NF-YA, where neither tool made a call | [Dispersion trace](https://github.com/PyRverse/csawpy/blob/main/reference/common/README.md) · [Fix](https://github.com/PyRverse/csawpy/blob/main/reference/determinant/README.md) |
 
 The parity-benchmarks repository can now [report numerical failures and changed calls separately](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/validation.md#adjusted-probabilities-and-decisions). No package uses it yet.
 
