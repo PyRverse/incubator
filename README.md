@@ -10,14 +10,26 @@ To continue package development on another machine, use the [Linux development g
 
 ## Research release candidates
 
-Four bounded **0.1.0rc1 research release candidates** completed their first milestone on 2026-12-17. Each was checked against pinned R/Bioconductor references on synthetic designs and one public real dataset, with failed criteria kept visible and documented as known limitations. They are not tagged or published to PyPI. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent reviewer approved it.
+Four bounded **0.1.0rc2 research release candidates** were released on 2026-12-22. Each was checked against pinned R/Bioconductor references on synthetic designs and one public real dataset, with failed criteria kept visible and documented as known limitations. Surva, Exonara and csawpy are on PyPI. Saturna is tagged, and its PyPI upload is pending. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent reviewer approved it.
+
+```sh
+python -m pip install surva==0.1.0rc2
+python -m pip install exonara==0.1.0rc2
+python -m pip install csawpy==0.1.0rc2
+```
+
+pip skips release candidates unless you name the version. Until Saturna is on PyPI, install it from the tag:
+
+```sh
+python -m pip install "git+https://github.com/PyRverse/saturna@v0.1.0rc2"
+```
 
 | Proposal | Implementation | Tested scope | Release evidence |
 | --- | --- | --- | --- |
-| [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Iterative reweighted and supervised SVA, svaseq, and Buja–Eyuboglu dimension estimation; no ComBat | [0.1.0rc1](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations) |
-| [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Two-condition exon-usage inference with `fitType="mean"` | [0.1.0rc1](https://github.com/PyRverse/exonara/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#known-limitations) |
-| [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [0.1.0rc1](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
-| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [0.1.0rc1](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc1.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
+| [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Iterative reweighted and supervised SVA, svaseq, and Buja–Eyuboglu dimension estimation; no ComBat | [PyPI](https://pypi.org/project/surva/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations) |
+| [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Two-condition exon-usage inference with `fitType="mean"` | [PyPI](https://pypi.org/project/exonara/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/exonara/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#known-limitations) |
+| [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [PyPI](https://pypi.org/project/csawpy/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
+| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [0.1.0rc2](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
 
 ### Numerical reliability milestone
 
@@ -30,16 +42,16 @@ The second milestone traced the differences that survived those comparisons. It 
 | surva | Rounding of an exactly tied feature when its p-value is the most extreme. One perturbed input added a third failure. | Not assessed for the new inputs. Error rates matched in the original study. | [Tie study](https://github.com/PyRverse/surva/blob/main/docs/ties.md) |
 | csawpy | An unstable determinant for windows with an empty group. **This was a defect in csawpy**, fixed in [csawpy#18](https://github.com/PyRverse/csawpy/pull/18). NF-YA now passes its original budgets. Some covariate and batch designs with empty groups still miss them. | None on NF-YA, where neither tool made a call | [Dispersion trace](https://github.com/PyRverse/csawpy/blob/main/reference/common/README.md) · [Fix](https://github.com/PyRverse/csawpy/blob/main/reference/determinant/README.md) |
 
-The parity-benchmarks repository can now [report numerical failures and changed calls separately](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/validation.md#adjusted-probabilities-and-decisions). No package uses it yet.
+The parity-benchmarks repository can now [report numerical failures and changed calls separately](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/validation.md#adjusted-probabilities-and-decisions). No package uses it yet. It is on PyPI as [pyrverse-parity 0.1.0rc1](https://pypi.org/project/pyrverse-parity/0.1.0rc1/).
 
 Remaining limits:
 
-- All comparisons ran on Linux x86-64. Several of these differences depend on rounding and can vary by platform.
+- All comparisons that ran R were made on Linux x86-64. The package tests also pass on macOS and Windows, but several of these differences depend on rounding and can vary by platform.
 - Agreement with the reference does not show that error rates are controlled.
-- Candidate changes for exonara and surva are described in their reports and have not been adopted.
+- Surva 0.1.0rc2 adopted the change its tie study recommended, which resolves one of the two original failures. The candidate change for exonara has not been adopted.
 - The maintainer reviewed and merged this work. No independent reviewer approved it.
 
-Publishing packages or claiming wider method coverage requires a separate decision.
+Stable releases and wider method coverage require separate decisions.
 
 The proposal records retain the initial alternatives reviews and broader validation plans; the implementation documents define current coverage. The `saturn` directory is a URL-friendly slug. The upstream package is spelled **satuRn**.
 
