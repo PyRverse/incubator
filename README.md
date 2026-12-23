@@ -10,26 +10,23 @@ To continue package development on another machine, use the [Linux development g
 
 ## Research release candidates
 
-Four bounded **0.1.0rc2 research release candidates** were released on 2026-12-22. Each was checked against pinned R/Bioconductor references on synthetic designs and one public real dataset, with failed criteria kept visible and documented as known limitations. Surva, Exonara and csawpy are on PyPI. Saturna is tagged, and its PyPI upload is pending. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent reviewer approved it.
+Four bounded **0.1.0rc2 research release candidates** were released on 2026-12-22. Each was checked against pinned R/Bioconductor references on synthetic designs and one public real dataset, with failed criteria kept visible and documented as known limitations. All four are on PyPI. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent reviewer approved it.
 
 ```sh
 python -m pip install surva==0.1.0rc2
 python -m pip install exonara==0.1.0rc2
 python -m pip install csawpy==0.1.0rc2
+python -m pip install saturna==0.1.0rc2
 ```
 
-pip skips release candidates unless you name the version. Until Saturna is on PyPI, install it from the tag:
-
-```sh
-python -m pip install "git+https://github.com/PyRverse/saturna@v0.1.0rc2"
-```
+pip skips release candidates unless you name the version.
 
 | Proposal | Implementation | Tested scope | Release evidence |
 | --- | --- | --- | --- |
 | [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Iterative reweighted and supervised SVA, svaseq, and Buja–Eyuboglu dimension estimation; no ComBat | [PyPI](https://pypi.org/project/surva/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations) |
 | [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Two-condition exon-usage inference with `fitType="mean"` | [PyPI](https://pypi.org/project/exonara/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/exonara/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#known-limitations) |
 | [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [PyPI](https://pypi.org/project/csawpy/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
-| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [0.1.0rc2](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
+| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [PyPI](https://pypi.org/project/saturna/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
 
 ### Numerical reliability milestone
 
