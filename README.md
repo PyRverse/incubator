@@ -28,6 +28,19 @@ pip skips release candidates unless you name the version.
 | [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [PyPI](https://pypi.org/project/csawpy/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
 | [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [PyPI](https://pypi.org/project/saturna/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
 
+### In development, not on PyPI yet
+
+The table above describes 0.1.0rc2. The `main` branches now cover much more. Some defaults have changed, so results can differ from 0.1.0rc2; each changelog says how. These versions have not been released, and no independent statistician has reviewed them.
+
+| Package | Added since 0.1.0rc2 | What is still missing |
+| --- | --- | --- |
+| [surva](https://github.com/PyRverse/surva) | ComBat, ComBat-seq, frozen SVA, matching by name, a tutorial | [Function by function](https://github.com/PyRverse/surva/blob/main/docs/coming-from-r.md) |
+| [exonara](https://github.com/PyRverse/exonara) | DEXSeq's default settings and tested bins, several groups, covariates, fold changes, count file readers, counting bins from GTF files, the gene figure, a tutorial | [Function by function](https://github.com/PyRverse/exonara/blob/main/docs/coming-from-r.md) |
+| [csawpy](https://github.com/PyRverse/csawpy) | Reading BAM files, csaw's background filter and loess offsets, edgeR's current quasi-likelihood test, full region tables | [Function by function](https://github.com/PyRverse/csawpy/blob/main/docs/coming-from-r.md) |
+| [saturna](https://github.com/PyRverse/saturna) | Formulas, several contrasts, a status for each transcript, a filter, plots, sparse counts, a tutorial | [Function by function](https://github.com/PyRverse/saturna/blob/main/docs/coming-from-r.md) |
+
+**Small studies can give false calls, in R as well.** In simulated data without real differences, exonara and DEXSeq had a false exon call in about 30% of the data sets with 2 or 3 samples per group. The regular p-values of saturna and satuRn gave too many false calls with 10 samples per group. See the [exonara](https://github.com/PyRverse/exonara/blob/main/reference/null/report-2026-12-23.md) study and the [saturna](https://github.com/PyRverse/saturna/blob/main/docs/support.md) support page.
+
 ### Numerical reliability milestone
 
 The second milestone traced the differences that survived those comparisons. It ran from 2026-12-17 to 2026-12-21. The investigations changed no package runtime, tolerance or archived result. They confirmed one defect, in csawpy, which was then fixed separately. The original failing reports are kept.
