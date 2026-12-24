@@ -10,40 +10,40 @@ To continue package development on another machine, use the [Linux development g
 
 ## Research release candidates
 
-Four bounded **0.1.0rc2 research release candidates** were released on 2026-12-22. Each was checked against pinned R/Bioconductor references on synthetic designs and one public real dataset, with failed criteria kept visible and documented as known limitations. All four are on PyPI. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent reviewer approved it.
+Four **0.2.0rc1 release candidates** were released on 2026-12-23. Each covers the main workflow of its R package and was compared with pinned R/Bioconductor versions on synthetic and public real data. Comparisons that failed are kept and listed as known limitations. All four are on PyPI. The evidence does not establish general scientific equivalence, production readiness or upstream endorsement. The maintainer signed off each release; no independent statistician has reviewed them.
 
 ```sh
-python -m pip install surva==0.1.0rc2
-python -m pip install exonara==0.1.0rc2
-python -m pip install csawpy==0.1.0rc2
-python -m pip install saturna==0.1.0rc2
+python -m pip install surva==0.2.0rc1
+python -m pip install exonara==0.2.0rc1
+python -m pip install csawpy==0.2.0rc1
+python -m pip install saturna==0.2.0rc1
 ```
 
 pip skips release candidates unless you name the version.
 
 | Proposal | Implementation | Tested scope | Release evidence |
 | --- | --- | --- | --- |
-| [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Iterative reweighted and supervised SVA, svaseq, and Buja–Eyuboglu dimension estimation; no ComBat | [PyPI](https://pypi.org/project/surva/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations) |
-| [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Two-condition exon-usage inference with `fitType="mean"` | [PyPI](https://pypi.org/project/exonara/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/exonara/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#known-limitations) |
-| [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Window counts, normalization, legacy nonrobust QL tests without an abundance trend, and region aggregation | [PyPI](https://pypi.org/project/csawpy/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
-| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Independent bulk DTU fitting, moderation, and empirical-null correction | [PyPI](https://pypi.org/project/saturna/0.1.0rc2/) · [0.1.0rc2](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc2.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
+| [sva](proposals/sva/) | [surva](https://github.com/PyRverse/surva) | Surrogate variables (SVA, svaseq, frozen SVA) and known batches (ComBat, ComBat-seq) | [PyPI](https://pypi.org/project/surva/0.2.0rc1/) · [0.2.0rc1](https://github.com/PyRverse/surva/blob/main/docs/release-0.2.0rc1.md) · [limitations](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations) |
+| [DEXSeq](proposals/dexseq/) | [exonara](https://github.com/PyRverse/exonara) | Differential exon usage with DEXSeq's defaults: counting bins, count file readers, covariates, fold changes and the gene figure | [PyPI](https://pypi.org/project/exonara/0.2.0rc1/) · [0.2.0rc1](https://github.com/PyRverse/exonara/blob/main/docs/release-0.2.0rc1.md) · [limitations](https://github.com/PyRverse/exonara/blob/main/docs/support-matrix.md#known-limitations) |
+| [csaw](proposals/csaw/) | [csawpy](https://github.com/PyRverse/csawpy) | Differential binding from BAM files: windows, background filter, normalization, edgeR's quasi-likelihood test and regions | [PyPI](https://pypi.org/project/csawpy/0.2.0rc1/) · [0.2.0rc1](https://github.com/PyRverse/csawpy/blob/main/docs/release-0.2.0rc1.md) · [limitations](https://github.com/PyRverse/csawpy/blob/main/docs/support.md#known-limitations) |
+| [satuRn](proposals/saturn/) | [saturna](https://github.com/PyRverse/saturna) | Differential transcript usage for independent bulk samples: formulas, contrasts, filter, two-stage tests and plots | [PyPI](https://pypi.org/project/saturna/0.2.0rc1/) · [0.2.0rc1](https://github.com/PyRverse/saturna/blob/main/docs/release-0.2.0rc1.md) · [limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) |
 
-### In development, not on PyPI yet
+### New since 0.1.0rc2
 
-The table above describes 0.1.0rc2. The `main` branches now cover much more. Some defaults have changed, so results can differ from 0.1.0rc2; each changelog says how. These versions have not been released, and no independent statistician has reviewed them.
+Some defaults have changed, so results can differ from 0.1.0rc2. Each changelog says how.
 
-| Package | Added since 0.1.0rc2 | What is still missing |
+| Package | Added | What is still missing |
 | --- | --- | --- |
 | [surva](https://github.com/PyRverse/surva) | ComBat, ComBat-seq, frozen SVA, matching by name, a tutorial | [Function by function](https://github.com/PyRverse/surva/blob/main/docs/coming-from-r.md) |
 | [exonara](https://github.com/PyRverse/exonara) | DEXSeq's default settings and tested bins, several groups, covariates, fold changes, count file readers, counting bins from GTF files, the gene figure, a tutorial | [Function by function](https://github.com/PyRverse/exonara/blob/main/docs/coming-from-r.md) |
 | [csawpy](https://github.com/PyRverse/csawpy) | Reading BAM files, csaw's background filter and loess offsets, edgeR's current quasi-likelihood test, full region tables | [Function by function](https://github.com/PyRverse/csawpy/blob/main/docs/coming-from-r.md) |
 | [saturna](https://github.com/PyRverse/saturna) | Formulas, several contrasts, a status for each transcript, a filter, plots, sparse counts, a tutorial | [Function by function](https://github.com/PyRverse/saturna/blob/main/docs/coming-from-r.md) |
 
-**Small studies can give false calls, in R as well.** In simulated data without real differences, exonara and DEXSeq had a false exon call in about 30% of the data sets with 2 or 3 samples per group. The regular p-values of saturna and satuRn gave too many false calls with 10 samples per group. See the [exonara](https://github.com/PyRverse/exonara/blob/main/reference/null/report-2026-12-23.md) study and the [saturna](https://github.com/PyRverse/saturna/blob/main/docs/support.md) support page.
+**Small studies can give false calls, in R as well.** In random splits of normal skin samples, where every call is false, exonara had a false exon call in 83% of the splits with 3 samples per group and 57% with 5, using 1,000 genes. DEXSeq made the same calls in 39 of the 40 splits it was run on. Each package's README has its own numbers. Agreement with R does not show that a result is right. See the [exonara](https://github.com/PyRverse/exonara/blob/main/reference/null-real/report-2026-12-23.md) study and the [saturna](https://github.com/PyRverse/saturna/blob/main/docs/support.md) support page.
 
 ### Numerical reliability milestone
 
-The second milestone traced the differences that survived those comparisons. It ran from 2026-12-17 to 2026-12-21. The investigations changed no package runtime, tolerance or archived result. They confirmed one defect, in csawpy, which was then fixed separately. The original failing reports are kept.
+The second milestone traced the differences that survived those comparisons. It ran from 2026-12-17 to 2026-12-21. The investigations changed no package runtime, tolerance or archived result. They confirmed one defect, in csawpy, which was then fixed separately. The original failing reports are kept. This section describes 0.1.0rc2 and earlier versions.
 
 | Package | What causes the differences | Effect on calls | Evidence |
 | --- | --- | --- | --- |
